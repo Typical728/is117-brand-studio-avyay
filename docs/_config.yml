@@ -1,0 +1,15 @@
+# Jekyll settings for the store plan documentation published at /docs/.
+# Only index.md and plan.md are published; the Brand Studio template's
+# instructor and coaching notes in this folder stay in the repository only.
+title: IS117 T-Shirt Store Plan
+description: Planning documentation for an IS117 demo T-shirt store
+theme: jekyll-theme-cayman
+baseurl: /is117-brand-studio-avyay/docs
+exclude:
+  - assessment.md
+  - coaching-review-2026-10-25.md
+  - full-coached-trial-2026-10-25.md
+  - instructor.md
+  - reference.md
+  - student-walkthrough-2026-10-25.md
+  - validation.md

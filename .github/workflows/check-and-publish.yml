@@ -60,9 +60,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      - name: Build the plan documentation into /docs/
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site/docs
+      - name: Add the store files at the site root
+        run: |
+          sudo chown -R "$(id -u)" _site
+          cp -R public/. _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: _site
       - name: Publish the checked website
         id: deployment
         uses: actions/deploy-pages@v5
