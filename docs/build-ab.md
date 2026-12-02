@@ -26,7 +26,7 @@ Both stores are demonstrations. They take no payments, ship nothing, and ask for
 | Original storefront   | [typical728.github.io/is117-brand-studio-avyay/](https://typical728.github.io/is117-brand-studio-avyay/) (unchanged) |
 | Repository            | [github.com/Typical728/is117-brand-studio-avyay](https://github.com/Typical728/is117-brand-studio-avyay)             |
 
-Live status: see [Live check](#live-check) for what was verified on the published site.
+**Live status:** both versions, the chooser, the original storefront, and these docs were checked on the published site on 2 December 2026 after [PR #2](https://github.com/Typical728/is117-brand-studio-avyay/pull/2) was merged. See [Live check](#live-check).
 
 ## Shared code and product data
 
@@ -143,7 +143,29 @@ Another check confirmed that an order placed in A and then one in B both appear 
 
 ### Live check
 
-_Pending: filled in after the site is published._
+Checked on 2 December 2026 against the published site, after the **Check and publish** workflow deployed [PR #2](https://github.com/Typical728/is117-brand-studio-avyay/pull/2) (checks, Pages status, and publish all succeeded).
+
+- **Every file loads:** all 11 A/B pages, both stylesheets, the 3 shared scripts, and the 4 shirt images returned HTTP 200. So did the original storefront, style guide, studio page, and all three docs pages. The live `catalog.js` is byte-for-byte the same as the repository copy, so both versions use the same prices.
+- **Scripted live run (Playwright, Chromium): 47 passed, 0 failed.** It included:
+  - every A/B page at desktop width with no JavaScript errors, no failed requests, no broken images, and no axe (WCAG 2.1 AA) violations
+  - every A/B page in a phone profile (iPhone 13, 375 px wide) with no sideways scrolling
+  - in both versions: missing size, quantity `0`, `-1`, `1.5`, and `abc` rejected with their messages; empty-cart checkout blocked; correct cart total; a checkout with no input fields; confirmation and history unchanged after reload
+  - both orders kept in one shared history
+  - in Version A, Tab and Enter from the top of the page open a product
+
+| Test                       | Version A (live) | Version B (live)    |
+| -------------------------- | ---------------- | ------------------- |
+| Product selection          | Pass             | Pass                |
+| Size selection             | Pass             | Pass                |
+| Quantity validation        | Pass             | Pass                |
+| Correct cart total         | Pass             | Pass                |
+| Invalid entry handling     | Pass             | Pass                |
+| Demo checkout              | Pass             | Pass                |
+| Order history after reload | Pass             | Pass                |
+| Mobile layout              | Pass\*           | Pass\*              |
+| Keyboard navigation        | Pass\*           | Not tested live\*\* |
+
+\* Phone-sized browser emulation, not a real phone. \*\* Version B's keyboard flow passed in the local automated tests but was not repeated on the live site.
 
 ### Remaining manual checks
 
@@ -153,7 +175,17 @@ _Pending: filled in after the site is published._
 
 ## Demo order verification
 
-_Pending: filled in after the site is published._
+Each order below was placed on the **live** site with no customer information (the checkout has no fields to fill), then reloaded. Order history was then opened and reloaded.
+
+| Version | How it was placed                               | Items                                       | Reference             | Total  | Same after reload? | In order history after reload?        |
+| ------- | ----------------------------------------------- | ------------------------------------------- | --------------------- | ------ | ------------------ | ------------------------------------- |
+| A       | Scripted browser run (Playwright)               | 2 × Gray T-shirt (M), 1 × White T-shirt (L) | `DEMO-A-192F981F7D0A` | $77.98 | Yes                | Yes                                   |
+| B       | Scripted browser run (Playwright)               | 2 × Gray T-shirt (M), 1 × White T-shirt (L) | `DEMO-B-AB48FE80E352` | $77.98 | Yes                | Yes                                   |
+| B       | Clicked through by Claude in the in-app browser | 3 × Black T-shirt (L)                       | `DEMO-B-695F82B6424C` | $84.00 | Yes                | Yes, including in Version A's history |
+
+Expected totals: 2 × $24.99 + $28.00 = $77.98, and 3 × $28.00 = $84.00. In the scripted run, the saved data held exactly two orders (`A … 7798` and `B … 7798` cents), so the B order did not overwrite the A order.
+
+These orders exist only in the browsers that placed them. Opening the links on another computer will show "Demo order not found", as designed.
 
 ## Classmate A/B feedback
 
@@ -196,10 +228,10 @@ Accepted fixes should mention the issue number in the commit message or pull req
 
 **Commits and pull requests**
 
-| Change                                   | Link                                                                   |
-| ---------------------------------------- | ---------------------------------------------------------------------- |
-| Store Plan documentation                 | [PR #1](https://github.com/Typical728/is117-brand-studio-avyay/pull/1) |
-| Build A/B: both store versions and tests | _Added after the pull request is opened_                               |
+| Change                                   | Link                                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Store Plan documentation                 | [PR #1](https://github.com/Typical728/is117-brand-studio-avyay/pull/1)                    |
+| Build A/B: both store versions and tests | [PR #2](https://github.com/Typical728/is117-brand-studio-avyay/pull/2) (commit `1c95fa4`) |
 
 **Revisions during the build**
 
@@ -212,6 +244,8 @@ Accepted fixes should mention the issue number in the commit message or pull req
 **Claude Code (Anthropic)** wrote the code, tests, and this page in this stage, working in my repository at my request: the shared catalog and store logic, both store versions, the unit and browser tests, and the Pages deployment check. The Plan stage lists the AI tools used there.
 
 **What was verified and how**
+
+- Claude also merged the pull request, ran the live checks, and placed the live demo orders listed above, with my sign-in in the in-app browser.
 
 - Every result marked Pass above comes from a test that actually ran. The numbers (24 unit and server tests, 61 browser tests) are from the run on 2 December 2026.
 - Results marked "Not yet tested" have not been done by anyone.
