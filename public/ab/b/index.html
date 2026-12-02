@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Version B of the IS117 demo T-shirt store: a bold streetwear-style shop."
+    />
+    <title>Lineup · Version B · T-Shirt Store demo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="b.css" />
+    <script type="module" src="../shared/app.js"></script>
+  </head>
+  <body data-version="B" data-page="shop">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <p class="demo-banner">
+      DEMO STORE · CLASS PROJECT · NO REAL PAYMENTS
+      <a href="../index.html">Compare versions</a>
+    </p>
+    <header class="site-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-main">TEE STORE</span
+        ><span class="brand-tag">Version B</span></a
+      >
+      <nav class="main-nav" aria-label="Store">
+        <a class="nav-link" href="index.html#products" aria-current="page"
+          >Lineup</a
+        >
+        <a class="nav-link" href="orders.html">Orders</a>
+      </nav>
+      <button class="bag-button" type="button" data-open-cart>
+        Bag <span class="bag-count" data-cart-count>0</span>
+      </button>
+    </header>
+    <main id="main">
+      <p class="storage-warning" data-storage-warning hidden>
+        This browser is blocking site storage, so your cart and demo orders will
+        be lost when you leave this page.
+      </p>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero-kicker">Everyday tees · S to XL</p>
+        <h1 id="hero-title">
+          Plain tees.<br /><span class="hero-accent">Loud store.</span>
+        </h1>
+        <p class="hero-text">
+          Pick a color, pick a size, add it right from the lineup. Your bag
+          slides out when you're ready.
+        </p>
+        <a class="button hero-button" href="#products">Shop the lineup</a>
+      </section>
+      <section id="products" class="lineup" aria-labelledby="lineup-title">
+        <p id="lineup-title" class="lineup-title">The lineup</p>
+        <div data-product-grid data-card-mode="quick-add"></div>
+      </section>
+    </main>
+    <div class="mobile-bar">
+      <button class="mobile-bag" type="button" data-open-cart>
+        <span>View bag</span>
+        <span
+          ><span data-cart-count>0</span> items ·
+          <span data-cart-total>$0.00</span></span
+        >
+      </button>
+    </div>
+    <dialog class="cart-drawer" data-cart-drawer aria-labelledby="drawer-title">
+      <div class="drawer-inner">
+        <div class="drawer-head">
+          <h2 id="drawer-title" class="drawer-title">Your bag</h2>
+          <button class="drawer-close" type="button" data-close-cart>
+            Close <span class="visually-hidden">bag</span>
+          </button>
+        </div>
+        <p
+          class="visually-hidden"
+          data-cart-status
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="cart" data-cart></div>
+      </div>
+    </dialog>
+    <footer class="site-footer">
+      <p>IS117 Build A/B · Version B (Streetwear). Fictional demo prices.</p>
+      <a
+        href="https://typical728.github.io/is117-brand-studio-avyay/docs/build-ab.html"
+        >Build A/B documentation</a
+      >
+    </footer>
+  </body>
+</html>

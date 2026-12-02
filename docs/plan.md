@@ -4,7 +4,7 @@ title: T-Shirt Store Plan
 
 # T-Shirt Store Plan
 
-[Home](index.md) · **Store Plan**
+[Home](index.md) · **Store Plan** · [Build A/B](build-ab.md)
 
 **Course:** IS117 · **Repository:** [Typical728/is117-brand-studio-avyay](https://github.com/Typical728/is117-brand-studio-avyay) · **Status:** Planning document. Nothing in the checkout, confirmation, or persistence sections has been implemented yet.
 
