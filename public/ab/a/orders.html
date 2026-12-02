@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Demo orders saved in this browser." />
+    <title>Order history · Version A · T-Shirt Store demo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="a.css" />
+    <script type="module" src="../shared/app.js"></script>
+  </head>
+  <body data-version="A" data-page="orders">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <p class="demo-banner">
+      Demo store for a class project. No real payments or shipping.
+      <a href="../index.html">Compare versions</a>
+    </p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html"
+          >T-Shirt Store <span class="brand-tag">Version A</span></a
+        >
+        <nav class="main-nav" aria-label="Store">
+          <a class="nav-link" href="index.html">Shop</a>
+          <a class="nav-link" href="orders.html" aria-current="page"
+            >Order history</a
+          >
+          <a class="nav-link cart-link" href="cart.html"
+            >Cart <span class="cart-count" data-cart-count>0</span
+            ><span class="visually-hidden"> items,</span>
+            <span class="cart-total-small" data-cart-total>$0.00</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <p class="storage-warning" data-storage-warning hidden>
+        This browser is blocking site storage, so your cart and demo orders will
+        be lost when you leave this page.
+      </p>
+      <h1>Order history</h1>
+      <p class="page-intro">
+        Demo orders saved in this browser. Other browsers and devices won't see
+        them.
+      </p>
+      <div class="history" data-order-history></div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>IS117 Build A/B · Version A (Minimal). Fictional demo prices.</p>
+        <a
+          href="https://typical728.github.io/is117-brand-studio-avyay/docs/build-ab.html"
+          >Build A/B documentation</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
