@@ -42,6 +42,8 @@ No change in this stage came from classmate feedback, because none has been rece
 
 **Who and where:** Claude (AI agent) clicked through the **live** site in the Claude desktop app's built-in browser on 8 December 2026, starting with empty site storage. The checkout has no name, email, address, or payment fields, so no information was needed to place an order.
 
+**Decision (8 December 2026, mine):** keep the checkout with no fields, instead of adding fields for fake customer information. The demo order still records the shirt, size, quantity, total, and reference, and it never asks a shopper for personal details.
+
 | Step                                | Version A                                         | Version B                                   |
 | ----------------------------------- | ------------------------------------------------- | ------------------------------------------- |
 | 1. Select a T-shirt                 | Gray T-shirt (opened its product page)            | Black T-shirt (on its card in the lineup)   |
