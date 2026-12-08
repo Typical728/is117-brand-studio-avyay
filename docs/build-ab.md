@@ -4,7 +4,7 @@ title: Build A/B
 
 # Build A/B
 
-[Home](index.md) · [Store Plan](plan.md) · **Build A/B**
+[Home](index.md) · [Store Plan](plan.md) · **Build A/B** · [Research](research.md) · [Improve](improve.md)
 
 **On this page:** [Purpose](#purpose) · [Live versions](#live-versions) · [Shared code](#shared-code-and-product-data) · [Differences](#differences-between-version-a-and-version-b) · [Checkout and storage](#checkout-and-localstorage) · [Test results](#test-results) · [Order verification](#demo-order-verification) · [Classmate feedback](#classmate-ab-feedback) · [Final choice](#final-version-choice) · [GitHub](#github-issues-commits-and-revisions) · [AI assistance](#ai-assistance-and-verification)
 
@@ -207,12 +207,7 @@ These orders exist only in the browsers that placed them. Opening the links on a
 
 ## Final version choice
 
-**Not decided yet.** The decision should wait for the classmate test.
-
-| Field                        | Entry |
-| ---------------------------- | ----- |
-| Which version I would launch |       |
-| My explanation               |       |
+**Version A (Minimal)**, the design the Store Plan selected. The reasons, the evidence, and what still needs a classmate test are on the [Improve](improve.md#final-version-choice) page. Final testing from 8 December 2026 is also there.
 
 Things to weigh: the Plan's hypothesis was that Version A's simplicity, readability, and trust fit the target shopper. Version B has fewer steps to checkout (no product page, bag on the same page), which could make it faster. The classmate test should show whether those extra steps in A actually slowed anyone down, and whether B's louder design made prices or sizes harder to find.
 

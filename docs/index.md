@@ -4,7 +4,7 @@ title: IS117 T-Shirt Store Documentation
 
 # IS117 T-Shirt Store Documentation
 
-**Home** · [Store Plan](plan.md) · [Build A/B](build-ab.md)
+**Home** · [Store Plan](plan.md) · [Build A/B](build-ab.md) · [Research](research.md) · [Improve](improve.md)
 
 This site documents the plan for my IS117 T-shirt store. The store itself is the Brand Studio storefront in this repository (`public/index.html`). This documentation lives separately in `docs/` so it does not change the store.
 
@@ -17,6 +17,11 @@ Two working versions of the store, built from the plan, with the same products, 
 - [Build A/B documentation](build-ab.md): links to both live versions, how they differ, checkout and storage, and test results
 - [Version A: Minimal](https://typical728.github.io/is117-brand-studio-avyay/ab/a/)
 - [Version B: Streetwear](https://typical728.github.io/is117-brand-studio-avyay/ab/b/)
+
+## Final stage
+
+- [Research and design decisions](research.md): audience, brand promise, the competitor comparison (Fresh Clean Threads, True Classic, Buck Mason), and the design decision it led to
+- [Improve](improve.md): the chosen version, final test results with demo order references, and the peer-feedback record
 
 ## What is in the plan
 
